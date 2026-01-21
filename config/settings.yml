@@ -1,0 +1,54 @@
+:ems:
+  :ems_proxmox_ve:
+    :blacklisted_event_names: []
+    :event_handling:
+      :event_groups:
+        :vm_operational:
+          :task_types:
+            - qmstart
+            - qmstop
+            - qmshutdown
+            - qmreset
+            - qmdestroy
+            - qmclone
+            - qmpause
+            - qmresume
+            - qmrollback
+            - qmsnapshot
+            - qmdelsnapshot
+            - qmconfig
+            - resize
+          :event_types:
+            - PROXMOX_VE_QMSTART
+            - PROXMOX_VE_QMSTOP
+            - PROXMOX_VE_QMSHUTDOWN
+            - PROXMOX_VE_QMRESET
+            - PROXMOX_VE_QMDESTROY
+            - PROXMOX_VE_QMCLONE
+            - PROXMOX_VE_QMPAUSE
+        :vm_reconfigured:
+          :task_types:
+            - qmreboot
+          :event_types:
+            - PROXMOX_VE_QMREBOOT
+:ems_refresh:
+  :proxmox_ve:
+    :refresh_interval: 1.minutes
+:http_proxy:
+  :proxmox_ve:
+    :host:
+    :password:
+    :port:
+    :user:
+:log:
+  :level_proxmox_ve: info
+:workers:
+  :worker_base:
+    :event_catcher:
+      :event_catcher_proxmox_ve:
+        :poll: 20.seconds
+    :queue_worker_base:
+      :ems_metrics_collector_worker:
+        :ems_metrics_collector_worker_proxmox_ve: {}
+      :ems_refresh_worker:
+        :ems_refresh_worker_proxmox_ve: {}

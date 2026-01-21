@@ -1,0 +1,45 @@
+---
+:name: miq_provision_proxmox_dialogs_template
+:description: Proxmox VM Provisioning Dialog
+:dialog_type: MiqProvisionWorkflow
+:content:
+  :buttons:
+  - :submit
+  - :cancel
+  :dialogs:
+    :service:
+      :description: VM Details
+      :fields:
+        :vm_name:
+          :description: VM Nameing
+          :required: true
+          :display: :edit
+          :data_type: :string
+          :required_method: :validate_vm_name
+        :number_of_vms:
+          :values_from:
+            :options:
+              :max: 50
+            :method: :allowed_number_of_vms
+          :description: Count
+          :required: false
+          :display: :edit
+          :default: 1
+          :data_type: :integer
+        :vm_description:
+          :description: VM Descriptiones
+          :required: false
+          :display: :edit
+          :data_type: :string
+        :vm_auto_start:
+          :values:
+            false: "No"
+            true: "Yes"
+          :description: Start VM after creation
+          :required: false
+          :display: :edit
+          :default: false
+          :data_type: :boolean
+      :display: :show
+  :dialog_order:
+  - :service
